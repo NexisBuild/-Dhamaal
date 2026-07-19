@@ -1,0 +1,87 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Bagel Fat One", system-ui, sans-serif;
+  --font-sans: "Space Grotesk", system-ui, sans-serif;
+
+  --color-hot: #ff2e93;
+  --color-lime: #c6ff3d;
+  --color-electric: #00e0ff;
+  --color-sunshine: #ffd23f;
+  --color-grape: #7b2cff;
+  --color-ink: #0a0a0a;
+  --color-cream: #fff8ec;
+}
+
+html,
+body {
+  background: #fff8ec;
+  color: #0a0a0a;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+.font-display {
+  font-family: var(--font-display);
+  letter-spacing: -0.01em;
+}
+
+/* Marquee */
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee-track {
+  animation: marquee 22s linear infinite;
+}
+
+/* Wiggle */
+@keyframes wiggle {
+  0%, 100% { transform: rotate(-2deg); }
+  50% { transform: rotate(2deg); }
+}
+.wiggle { animation: wiggle 2.6s ease-in-out infinite; }
+
+/* Spin slow */
+@keyframes spin-slow {
+  to { transform: rotate(360deg); }
+}
+.spin-slow { animation: spin-slow 14s linear infinite; }
+
+/* Chunky brutalist shadow */
+.shadow-brutal {
+  box-shadow: 6px 6px 0 0 #0a0a0a;
+}
+.shadow-brutal-lg {
+  box-shadow: 10px 10px 0 0 #0a0a0a;
+}
+.shadow-brutal-hot {
+  box-shadow: 6px 6px 0 0 #ff2e93;
+}
+
+/* Sticker halftone bg */
+.bg-halftone {
+  background-image: radial-gradient(circle, #0a0a0a 1.2px, transparent 1.2px);
+  background-size: 12px 12px;
+}
+.bg-grid {
+  background-image:
+    linear-gradient(to right, rgba(10,10,10,0.08) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(10,10,10,0.08) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* Noise for extra grit */
+.grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9'/></filter><rect width='100%25' height='100%25' filter='url(%23n)'/></svg>");
+}
